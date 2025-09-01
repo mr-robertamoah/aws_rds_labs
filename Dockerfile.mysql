@@ -1,0 +1,19 @@
+# MySQL Client Container
+FROM mysql:8.0
+
+# Install additional tools
+RUN microdnf update && microdnf install -y \
+    curl \
+    wget \
+    telnet \
+    nmap-ncat \
+    iputils \
+    bind-utils \
+    vim-minimal \
+    && microdnf clean all
+
+# Set working directory
+WORKDIR /root
+
+# Keep container running
+CMD ["tail", "-f", "/dev/null"]

@@ -1,0 +1,19 @@
+# PostgreSQL Client Container
+FROM postgres:15
+
+# Install additional tools (PostgreSQL image is Debian-based)
+RUN apt-get update && apt-get install -y \
+    curl \
+    wget \
+    telnet \
+    netcat-openbsd \
+    iputils-ping \
+    dnsutils \
+    vim \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set working directory
+WORKDIR /root
+
+# Keep container running
+CMD ["tail", "-f", "/dev/null"]

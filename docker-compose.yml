@@ -1,0 +1,26 @@
+services:
+  mysql-client:
+    build:
+      context: .
+      dockerfile: Dockerfile.mysql
+    container_name: mysql-rds-client
+    networks:
+      - rds-test
+    stdin_open: true
+    tty: true
+    command: tail -f /dev/null  # Keep container running
+
+  postgres-client:
+    build:
+      context: .
+      dockerfile: Dockerfile.postgres
+    container_name: postgres-rds-client
+    networks:
+      - rds-test
+    stdin_open: true
+    tty: true
+    command: tail -f /dev/null  # Keep container running
+
+networks:
+  rds-test:
+    driver: bridge
